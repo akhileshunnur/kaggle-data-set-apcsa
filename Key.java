@@ -1,7 +1,15 @@
 public class Game {
+    private String title;
+    private String publisher;
+    private String genre;
+    private int releaseYear;
+    private double globalSales;
+    private double criticScore;
+
     // TODO: Declare private instance variables:
     // title (String), publisher (String), genre (String),
     // releaseYear (int), globalSales (double), criticScore (double)
+    Game
 
     // TODO: Write a parameterized constructor initializing all 6 fields
 
