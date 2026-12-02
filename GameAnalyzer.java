@@ -7,8 +7,10 @@ public class GameAnalyzer {
      */
     public GameAnalyzer() {
         // TODO: Instantiate the games array using KaggleGameData.TITLES.length
-        // TODO: Loop through the parallel arrays and populate each index with a new Game object
+        games = new Game[KaggleGameData.TITLES.length];
+        // TODO: Loop through the parallel arrays and populate each index with a new Game object      }
     }
+        
 
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
