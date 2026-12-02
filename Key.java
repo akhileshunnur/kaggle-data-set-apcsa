@@ -6,15 +6,42 @@ public class Game {
     private double globalSales;
     private double criticScore;
 
-    // TODO: Declare private instance variables:
+    // TODO: Declare private instance variables: DONE 
     // title (String), publisher (String), genre (String),
     // releaseYear (int), globalSales (double), criticScore (double)
-    Game
-
-    // TODO: Write a parameterized constructor initializing all 6 fields
+    public Game(String title, String publisher, String genre, int releaseYear, double globalSales, double criticScore) {
+        this.title = title;
+        this.publisher = publisher;
+        this.genre = genre;
+        this.releaseYear = releaseYear;
+        this.globalSales = globalSales;
+        this.criticScore = criticScore;
+    }
+    
+    // TODO: Write a parameterized constructor initializing all 6 fields DONE
 
     // TODO: Write public getter methods for all 6 fields
+    public String getTitle() {
+        return title;
+    }
+    public String getPublisher() {
+        return publisher;
+    }
+    public String getGenre() {
+        return genre;
+    }
+    public int getReleaseYear() {
+        return releaseYear;
+    }
+    public double getGlobalSales() {
+        return globalSales;
+    }
+    public double getCriticScore() {
+        return criticScore;
+    }
 
     // TODO: Write a clean toString() method formatted as:
     // "Title (Year) | Publisher | Genre | Sales: $XX.XXM | Score: XX.X"
+    
+
 }
