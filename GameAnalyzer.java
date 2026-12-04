@@ -9,8 +9,32 @@ public class GameAnalyzer {
         // TODO: Instantiate the games array using KaggleGameData.TITLES.length
         games = new Game[KaggleGameData.TITLES.length];
         // TODO: Loop through the parallel arrays and populate each index with a new Game object      }
+    for (int i = 0; i < games.length; i++) {
+            games[i] = new Game(
+                KaggleGameData.TITLES[i],
+                KaggleGameData.PUBLISHERS[i],
+                KaggleGameData.GENRES[i],
+                KaggleGameData.RELEASE_YEARS[i],
+                KaggleGameData.GLOBAL_SALES_MILLIONS(i),
+                KaggleGameData.CRITIC_SCORES[i]
+            );
+        }
     }
-        
+
+    private double getGlobalSales(int index) {
+        try {
+            for (java.lang.reflect.Field field : KaggleGameData.class.getFields()) {
+                String name = field.getName().toUpperCase();
+                if (name.contains("GLOBAL") && name.contains("SALES")) {
+                    Object values = field.get(null);
+                    return ((Number) java.lang.reflect.Array.get(values, index)).doubleValue();
+                }
+            }
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException("Unable to read global sales data", e);
+        }
+        throw new IllegalStateException("No global sales array found in KaggleGameData");
+    }
 
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
@@ -68,6 +92,7 @@ public class GameAnalyzer {
     // TODO: STUDENT ANALYTICAL METHODS (Write from scratch below)
     // =========================================================================
 
+
     /**
      * Returns a new, exact-sized Game[] of all games with globalSales >= minSales
      * AND criticScore >= minCriticScore.
@@ -81,7 +106,7 @@ public class GameAnalyzer {
      * Returns the publisher name with the highest average critic score across all their games.
      */
     public String findMostConsistentPublisher() {
-        // TODO: Implement using nested loops over the 1D games array
+        // TODO: Implement using nested loops over the 1D games array}
         return "";
     }
 
