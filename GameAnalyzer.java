@@ -15,7 +15,7 @@ public class GameAnalyzer {
                 KaggleGameData.PUBLISHERS[i],
                 KaggleGameData.GENRES[i],
                 KaggleGameData.RELEASE_YEARS[i],
-                KaggleGameData.GLOBAL_SALES_MILLIONS(i),
+                KaggleGameData.GLOBAL_SALES_MILLIONS[i],
                 KaggleGameData.CRITIC_SCORES[i]
             );
         }
