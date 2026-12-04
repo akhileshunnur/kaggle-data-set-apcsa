@@ -60,8 +60,8 @@ public class GameAnalyzer {
      */
     public int countByGenreKeyword(String keyword) {
         int count = 0;
-        for (int i = 0; i < games.length; i++) {
-            if (games[i].getGenre().indexOf(keyword) != -1) {
+        for (int i = 0; i < games.length; i++) { 
+            if (games[i].getGenre().toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
                 count++;
             }
         }
