@@ -75,11 +75,10 @@ public class GameAnalyzer {
      */
     public double getAverageScoreByDecade(int decadeStart) {
         int totalScore = 0; 
-	int count = 0;
-
+	    int count = 0;
         for (int i = 0; i < games.length; i++) {
             int year = games[i].getReleaseYear();
-            if (year >= decadeStart && year <= decadeStart + 10) {
+            if (year >= decadeStart && year <= decadeStart + 9) {
                 totalScore += games[i].getCriticScore();
                 count++;
             }
