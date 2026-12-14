@@ -1,5 +1,4 @@
 public class AnalyticsRunner {
-    public class AnalyticsRunner {
     public static void main(String[] args) {
         GameAnalyzer analyzer = new GameAnalyzer();
 
@@ -18,14 +17,14 @@ public class AnalyticsRunner {
 
         System.out.println("\n=== TEST 4: Filter Blockbusters (>= $50M sales & >= 95.0 score) ===");
         Game[] hits = analyzer.filterBlockbusters(50.0, 95.0);
-        double totalSales = 0.0;
         for (int i = 0; i < hits.length; i++) {
-            System.out.println(" - " + hits[i].getTitle() + " | Global Sales: $" + hits[i].getGlobalSales() + "M");
-            totalSales += hits[i].getGlobalSales();
+            System.out.println(" - " + hits[i]);
         }
-        System.out.println("Total Global Sales of Blockbusters: $" + totalSales + "M");
 
         System.out.println("\n=== TEST 5: Most Consistent Publisher ===");
         System.out.println("Expected: Rockstar Games (97.0 avg) | Actual: " + analyzer.findMostConsistentPublisher());
+
+        System.out.println("\n=== TEST 6: Top Rated Game ===");
+        System.out.println("Expected: Grand Theft Auto V (97) | Actual: " + analyzer.getTopRatedGame());
     }
 }
