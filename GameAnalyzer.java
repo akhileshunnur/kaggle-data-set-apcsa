@@ -109,5 +109,13 @@ public class GameAnalyzer {
         return "";
     }
 
-    // TODO: Add your Team Choice analytical method here!
+    public Game getTopRatedGame(){
+        Game top = games[0];
+        for (int i = 1; i < games.length; i++) {
+            if (games[i].getCriticScore() > top.getCriticScore()) {
+                top = games[i];
+            }
+        }
+        return top;
+    }
 }
