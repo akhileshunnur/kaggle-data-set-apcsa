@@ -26,32 +26,36 @@ public class GameAnalyzer {
      * Returns the Game with the SECOND highest global sales in the dataset.
      */
     public Game getSecondHighestSales() {
-        Game highest = games[0];
-        Game secondHighest = games[0];
+    Game highest = null;
+    Game secondHighest = null;
 
-        for (int i = 1; i < games.length; i++) {
-            if (games[i].getGlobalSales() > highest.getGlobalSales()) {
-                secondHighest = highest;
-                highest = games[i];
-            } else if (games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
-                secondHighest = games[i];
-            }
+    for (int i = 0; i < games.length; i++) {
+        if (games[i] == null) {
+            continue;
         }
-        return secondHighest;
+        if (highest == null || games[i].getGlobalSales() > highest.getGlobalSales()) {
+            secondHighest = highest;
+            highest = games[i];
+        } else if (secondHighest == null || games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
+            secondHighest = games[i];
+        }
     }
+    return secondHighest;
+}
 
     /**
      * Counts how many games contain the given keyword in their genre (case-insensitive).
      * Example: keyword "rpg" should match "RPG" and "Action RPG".
      */
     public int countByGenreKeyword(String keyword) {
-        int count = 0;
+        int Count = 0;
         for (int i = 0; i < games.length; i++) { 
             if (games[i].getGenre().toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
-                count++;
+                Count++;
             }
         }
-        return count;
+
+        return Count;
     }
 
     /**
@@ -60,7 +64,7 @@ public class GameAnalyzer {
      * Returns 0.0 if no games were released in that decade.
      */
     public double getAverageScoreByDecade(int decadeStart) {
-        int totalScore = 0; 
+        double totalScore = 0.0; 
 	    int count = 0;
         for (int i = 0; i < games.length; i++) {
             int year = games[i].getReleaseYear();
@@ -70,7 +74,10 @@ public class GameAnalyzer {
             }
         }
         
-	return (double) totalScore / count;
+	if (count == 0) {
+    return 0.0;
+    }
+    return totalScore / count;
     }
 
     // =========================================================================
@@ -138,4 +145,4 @@ public class GameAnalyzer {
         }
         return top;
     }
-}
+} 
