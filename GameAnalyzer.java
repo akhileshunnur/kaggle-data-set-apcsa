@@ -49,7 +49,13 @@ public class GameAnalyzer {
      */
     public int countByGenreKeyword(String keyword) {
         int Count = 0;
-        for (int i = 0; i < games.length; i++) { 
+        if (keyword == null) {
+        return 0;
+        }
+        for (int i = 0; i < games.length; i++) {
+            if (games[i] == null || games[i].getGenre() == null) {
+                continue;
+            }
             if (games[i].getGenre().toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
                 Count++;
             }
@@ -67,6 +73,9 @@ public class GameAnalyzer {
         double totalScore = 0.0; 
 	    int count = 0;
         for (int i = 0; i < games.length; i++) {
+            if (games[i] == null) {
+                continue;
+            }
             int year = games[i].getReleaseYear();
             if (year >= decadeStart && year <= decadeStart + 9) {
                 totalScore += games[i].getCriticScore();
@@ -92,6 +101,9 @@ public class GameAnalyzer {
     public Game[] filterBlockbusters(double minSales, double minCriticScore) {
         int count = 0;
         for (int i = 0; i < games.length; i++) {
+            if (games[i] == null) {
+                continue;
+            }
             if (games[i].getGlobalSales() >= minSales && games[i].getCriticScore() >= minCriticScore) {
                 count++;
             }
@@ -100,6 +112,9 @@ public class GameAnalyzer {
         Game[] blockbusters = new Game[count];
         int index = 0;
         for (int i = 0; i < games.length; i++) {
+            if (games[i] == null) {
+                continue;
+            }
             if (games[i].getGlobalSales() >= minSales && games[i].getCriticScore() >= minCriticScore) {
                 blockbusters[index] = games[i];
                 index++;
@@ -116,11 +131,17 @@ public class GameAnalyzer {
         double bestAverage = 0.0;
 
         for (int i = 0; i < games.length; i++) {
+            if (games[i] == null || games[i].getPublisher() == null) {
+                continue;
+            }
             String publisher = games[i].getPublisher();
             double total = 0.0;
             int count = 0;
 
             for (int j = 0; j < games.length; j++) {
+                if (games[j] == null || games[j].getPublisher() == null) {
+                    continue;
+                }
                 if (games[j].getPublisher().equals(publisher)) {
                     total += games[j].getCriticScore();
                     count++;
@@ -137,9 +158,12 @@ public class GameAnalyzer {
     }
 
     public Game getTopRatedGame(){
-        Game top = games[0];
-        for (int i = 1; i < games.length; i++) {
-            if (games[i].getCriticScore() > top.getCriticScore()) {
+        Game top = null;
+        for (int i = 0; i < games.length; i++) {
+            if (games[i] == null) {
+                continue;
+            }
+            if (top == null || games[i].getCriticScore() > top.getCriticScore()) {
                 top = games[i];
             }
         }
