@@ -21,20 +21,6 @@ public class GameAnalyzer {
         }
     }
 
-    private double getGlobalSales(int index) {
-        try {
-            for (java.lang.reflect.Field field : KaggleGameData.class.getFields()) {
-                String name = field.getName().toUpperCase();
-                if (name.contains("GLOBAL") && name.contains("SALES")) {
-                    Object values = field.get(null);
-                    return ((Number) java.lang.reflect.Array.get(values, index)).doubleValue();
-                }
-            }
-        } catch (IllegalAccessException e) {
-            throw new IllegalStateException("Unable to read global sales data", e);
-        }
-        throw new IllegalStateException("No global sales array found in KaggleGameData");
-    }
 
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
@@ -118,9 +104,29 @@ public class GameAnalyzer {
     /**
      * Returns the publisher name with the highest average critic score across all their games.
      */
-    public String findMostConsistentPublisher() {
-        // TODO: Implement using nested loops over the 1D games array}
-        return "";
+           public String findMostConsistentPublisher() {
+        String bestPublisher = "";
+        double bestAverage = 0.0;
+
+        for (int i = 0; i < games.length; i++) {
+            String publisher = games[i].getPublisher();
+            double total = 0.0;
+            int count = 0;
+
+            for (int j = 0; j < games.length; j++) {
+                if (games[j].getPublisher().equals(publisher)) {
+                    total += games[j].getCriticScore();
+                    count++;
+                }
+            }
+
+            double average = total / count;
+            if (average > bestAverage) {
+                bestAverage = average;
+                bestPublisher = publisher;
+            }
+        }
+        return bestPublisher;
     }
 
     public Game getTopRatedGame(){
