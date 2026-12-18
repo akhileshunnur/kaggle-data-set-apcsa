@@ -30,6 +30,8 @@ public class GameAnalyzer {
      * Root Cause: the original code was only keeping track of the highest selling game and not the second highest.
      * 
      * Fix: we added a second variable to keep track of the second highest selling game and updated it whenever we found a new highest selling game.
+     * @author Rohan S
+     * @reviewer Akhilesh M
      */
     public Game getSecondHighestSales() {
     Game highest = null;
