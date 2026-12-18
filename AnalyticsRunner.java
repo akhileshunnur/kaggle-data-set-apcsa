@@ -24,7 +24,12 @@ public class AnalyticsRunner {
         System.out.println("\n=== TEST 5: Most Consistent Publisher ===");
         System.out.println("Expected: Rockstar Games (97.0 avg) | Actual: " + analyzer.findMostConsistentPublisher());
 
-        System.out.println("\n=== TEST 6: Top Rated Game ===");
-        System.out.println("Expected: Grand Theft Auto V (97) | Actual: " + analyzer.getTopRatedGame());
+        System.out.println("\n=== TEST 6: Top Rated Game by Decade ===");
+
+        System.out.println("Expected: Grand Theft Auto V | Actual: " + analyzer.getTopRatedGameByDecade(2010));
+
+        System.out.println("Expected: Elden Ring | Actual: " + analyzer.getTopRatedGameByDecade(2020));
+
+        System.out.println("Expected: null | Actual: "  + analyzer.getTopRatedGameByDecade(1970));
     }
-}
+}   

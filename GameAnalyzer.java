@@ -4,6 +4,8 @@ public class GameAnalyzer {
     /**
      * Constructs a GameAnalyzer by converting the parallel arrays in KaggleGameData
      * into a single 1D array of Game objects.
+     * @author Akhilesh H
+     * @reviewer Rohan S
      */
     public GameAnalyzer() {
         // TODO: Instantiate the games array using KaggleGameData.TITLES.length
@@ -21,15 +23,14 @@ public class GameAnalyzer {
         }
     }
 
-
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
      * 
-     * Symptom: the original code returned the highest selling game instead of the second highest.
+     * Symptom: the original code returned the highest selling game instead of the second highest
      * 
-     * Root Cause: the original code was only keeping track of the highest selling game and not the second highest.
+     * Root Cause: the original code was only keeping track of the highest selling game and not the second highest
      * 
-     * Fix: we added a second variable to keep track of the second highest selling game and updated it whenever we found a new highest selling game.
+     * Fix: we added a second variable to keep track of the second highest selling game and updated it whenever we found a new highest selling game
      * @author Rohan S
      * @reviewer Akhilesh M
      */
@@ -74,23 +75,25 @@ public class GameAnalyzer {
             if (games[i].getGenre().toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
                 Count++;
             }
-        }
+        }   
 
         return Count;
-    }
+    } 
 
     /**
      * Calculates the average critic score for games released in a given decade
      * (e.g., decade = 2010 covers years 2010 through 2019 inclusive).
      * Returns 0.0 if no games were released in that decade.
      * Symptom: the original code included an extra year,10 instead of 9,
-     * so it returned NaN. 
+     * so it returned NaN 
+     * 
      * Root Cause: the if loop condtion was checking for decaddeStart +10 instead of +9. 
      * because the index starts from 0 it was going to 11 years instead of 10. 
-     * also, totalScore was int even though critic scoure is double. 
+     * also, totalScore was int even though critic scoure is double
      * 
      * Fix: we changed the +10 to +9 and changed totalScore to double
-     * we return 0.0 if count is 0 and skips null.
+     * we return 0.0 if count is 0 and skips null
+     * 
      * @author Akhilesh M
      * @reviewer Rohan S
      */
@@ -120,7 +123,7 @@ public class GameAnalyzer {
 
 
     /**
-    * returns an array of games that meet both the minimum sales and critic score.
+    * returns an array of games that meet both the minimum sales and critic score
     * the first loop counts how many games meet the threshold 
     * then create an array of that exact size and use the second loop to fill it with the matching games
     * both loops skip null games to avoid errors
@@ -192,23 +195,27 @@ public class GameAnalyzer {
         return bestPublisher;
     }
     /**
-    * returns the game with the highest critic score
+    * returns the game with the highest critic score for each decade 
     * loop through the array and update top whenever we find a game with a higher score
     * skip null games to avoid errors
     *
     * @author Akhilesh M
     * @reviewer Rohan S
     */
-    public Game getTopRatedGame(){
-        Game top = null;
-        for (int i = 0; i < games.length; i++) {
-            if (games[i] == null) {
-                continue;
-            }
+    public Game getTopRatedGameByDecade(int decadeStart) {
+    Game top = null;
+    for (int i = 0; i < games.length; i++) {
+        if (games[i] == null) {
+            continue;
+        }
+        int year = games[i].getReleaseYear();
+
+        if (year >= decadeStart && year <= decadeStart + 9) {
             if (top == null || games[i].getCriticScore() > top.getCriticScore()) {
                 top = games[i];
             }
         }
-        return top;
     }
+    return top;
+}
 } 

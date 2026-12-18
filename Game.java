@@ -5,7 +5,10 @@ public class Game {
     private int releaseYear;
     private double globalSales;
     private double criticScore;
-
+    /** 
+    @author Akhilesh M
+    @reviewer Akhilesh H
+    */
     // TODO: Declare private instance variables: DONE 
     // title (String), publisher (String), genre (String),
     // releaseYear (int), globalSales (double), criticScore (double)
@@ -44,7 +47,6 @@ public class Game {
     // "Title (Year) | Publisher | Genre | Sales: $XX.XXM | Score: XX.X"
     @Override
     public String toString() {
-    return title + " (" + releaseYear + ") | " + publisher + " | " + genre + " | Sales: $" + globalSales + "M | Score: " + criticScore;
+    return title + " (" + releaseYear + ") | " + publisher + " | " + genre + " | Sales: $" + globalSales + "0M | Score: " + criticScore;
 }
-
-}
+}   
